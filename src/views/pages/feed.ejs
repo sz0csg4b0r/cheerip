@@ -1,0 +1,33 @@
+<%- include('../partials/header') %>
+
+<section class="layout">
+  <div class="layout__main">
+    <div class="card hero" data-auth="out">
+      <h1>Üdv a Cheeripen!</h1>
+      <p>Most a globális főoldalt látod. Lépj be, és a te követéseid alapján állítjuk össze a hírfolyamot.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="/register">Regisztrálok</a>
+        <a class="btn btn--ghost" href="/login">Belépés</a>
+      </div>
+    </div>
+
+    <%- include('../partials/composer', { mode: 'create' }) %>
+
+    <h2 class="section-title">
+      <span data-auth="in">Személyes főoldal</span>
+      <span data-auth="out">Legfrissebb postok</span>
+    </h2>
+    <div id="feed" class="feed" aria-live="polite"></div>
+    <button type="button" id="load-more" class="btn btn--ghost btn--block" hidden>Továbbiak betöltése</button>
+  </div>
+
+  <aside class="layout__side" data-auth="in">
+    <div class="card side-card">
+      <h3>Ismerősök keresése</h3>
+      <p class="muted">Keress név, város, iskola, munkahely vagy érdeklődés alapján.</p>
+      <a class="btn btn--ghost btn--block" href="/search">Keresés</a>
+    </div>
+  </aside>
+</section>
+
+<%- include('../partials/footer') %>

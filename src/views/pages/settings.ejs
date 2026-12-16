@@ -1,0 +1,45 @@
+<%- include('../partials/header') %>
+
+<section class="narrow" data-require-auth>
+  <h1 class="page-title">Profil szerkesztése</h1>
+
+  <form id="settings-form" class="card settings-form" novalidate>
+    <label class="field">
+      <span>Megjelenített név</span>
+      <input type="text" name="displayName" maxlength="50" required>
+    </label>
+    <label class="field">
+      <span>Bemutatkozás</span>
+      <textarea name="bio" rows="3" maxlength="300"></textarea>
+    </label>
+    <div class="grid-2">
+      <label class="field">
+        <span>Város</span>
+        <select name="cityId" data-dictionary="cities"><option value="">Nincs megadva</option></select>
+      </label>
+      <label class="field">
+        <span>Születési év</span>
+        <input type="number" name="birthYear" min="1900" max="2026" step="1">
+      </label>
+    </div>
+    <label class="field">
+      <span>Weboldal</span>
+      <input type="url" name="website" maxlength="255" placeholder="https://">
+    </label>
+    <label class="field">
+      <span>Profilkép URL</span>
+      <input type="url" name="avatarUrl" maxlength="255" placeholder="https://">
+    </label>
+    <fieldset class="field">
+      <legend>Érdeklődési körök</legend>
+      <div id="interest-list" class="chips"></div>
+    </fieldset>
+    <p class="form-error" hidden></p>
+    <div class="form-actions">
+      <a id="view-profile" class="btn btn--ghost" href="#">Adatlap megtekintése</a>
+      <button type="submit" class="btn btn--primary">Mentés</button>
+    </div>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

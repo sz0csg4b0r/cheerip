@@ -1,0 +1,26 @@
+<%# Post írása / szerkesztése. mode: 'create' | 'edit' %>
+<form class="card composer" id="<%= mode === 'edit' ? 'edit-form' : 'composer' %>" <%- mode === 'edit' ? 'hidden' : 'data-auth="in"' %> novalidate>
+  <div class="composer__types" role="radiogroup" aria-label="Post típusa">
+    <label class="chip"><input type="radio" name="type" value="TEXT" checked> Szöveg</label>
+    <label class="chip"><input type="radio" name="type" value="IMAGE"> Kép</label>
+  </div>
+  <textarea name="text" rows="3" maxlength="280" placeholder="<%= mode === 'edit' ? 'Szöveg / képaláírás' : 'Mi újság?' %>"></textarea>
+  <div class="composer__image" hidden>
+    <label class="file">
+      <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif">
+      <span>Kép kiválasztása (JPG, PNG, WebP, GIF – max. 5 MB)</span>
+    </label>
+    <img class="composer__preview" alt="Előnézet" hidden>
+  </div>
+  <div class="composer__footer">
+    <span class="counter"><span data-counter>0</span>/280</span>
+    <div class="composer__actions">
+      <% if (mode === 'edit') { %>
+        <button type="button" class="btn btn--ghost" data-cancel>Mégse</button>
+        <button type="submit" class="btn btn--primary">Mentés</button>
+      <% } else { %>
+        <button type="submit" class="btn btn--primary">Közzététel</button>
+      <% } %>
+    </div>
+  </div>
+</form>

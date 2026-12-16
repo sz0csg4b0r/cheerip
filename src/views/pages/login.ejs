@@ -1,0 +1,21 @@
+<%- include('../partials/header') %>
+
+<section class="auth">
+  <form class="card auth__card" id="login-form" novalidate>
+    <h1>Belépés</h1>
+    <label class="field">
+      <span>E-mail</span>
+      <input type="email" name="email" autocomplete="email" required>
+    </label>
+    <label class="field">
+      <span>Jelszó</span>
+      <input type="password" name="password" autocomplete="current-password" required>
+    </label>
+    <p class="form-error" hidden></p>
+    <button type="submit" class="btn btn--primary btn--block">Belépés</button>
+    <p class="muted center">Még nincs fiókod? <a href="/register">Regisztrálj</a></p>
+    <p class="hint">Teszt fiók: <code>nagyp@cheerip.test</code> / <code>Jelszo123!</code></p>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

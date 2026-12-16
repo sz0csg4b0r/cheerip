@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+
+<section class="narrow" data-post-id="<%= postId %>">
+  <a href="/" class="back-link">← Vissza a főoldalra</a>
+
+  <div id="post-container"></div>
+
+  <%- include('../partials/composer', { mode: 'edit' }) %>
+
+  <h2 class="section-title">Kommentek</h2>
+
+  <form class="card comment-form" id="comment-form" data-auth="in" novalidate>
+    <textarea name="text" rows="2" maxlength="280" placeholder="Írj kommentet…" required></textarea>
+    <div class="composer__footer">
+      <span class="counter"><span data-counter>0</span>/280</span>
+      <button type="submit" class="btn btn--primary btn--sm">Küldés</button>
+    </div>
+  </form>
+  <p class="muted" data-auth="out"><a href="/login">Lépj be</a> a kommenteléshez.</p>
+
+  <div id="comments" class="comments"></div>
+  <button type="button" id="load-more-comments" class="btn btn--ghost btn--block" hidden>További kommentek</button>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,14 @@
+<%- include('../partials/header') %>
+
+<section class="narrow" data-username="<%= username %>">
+  <div id="profile" class="card profile">
+    <p class="muted">Betöltés…</p>
+  </div>
+
+  <h2 class="section-title">Postok és repostok</h2>
+  <div id="profile-posts-note" class="card note" hidden></div>
+  <div id="feed" class="feed"></div>
+  <button type="button" id="load-more" class="btn btn--ghost btn--block" hidden>Továbbiak betöltése</button>
+</section>
+
+<%- include('../partials/footer') %>

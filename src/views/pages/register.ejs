@@ -1,0 +1,30 @@
+<%- include('../partials/header') %>
+
+<section class="auth">
+  <form class="card auth__card" id="register-form" novalidate>
+    <h1>Regisztráció</h1>
+    <label class="field">
+      <span>Felhasználónév</span>
+      <input type="text" name="username" minlength="3" maxlength="30" pattern="[a-zA-Z0-9_.]+" autocomplete="username" required>
+      <small class="muted">3–30 karakter: betű, szám, pont, aláhúzás.</small>
+    </label>
+    <label class="field">
+      <span>Megjelenített név</span>
+      <input type="text" name="displayName" maxlength="50" autocomplete="name" required>
+    </label>
+    <label class="field">
+      <span>E-mail</span>
+      <input type="email" name="email" maxlength="120" autocomplete="email" required>
+    </label>
+    <label class="field">
+      <span>Jelszó</span>
+      <input type="password" name="password" minlength="8" autocomplete="new-password" required>
+      <small class="muted">Legalább 8 karakter.</small>
+    </label>
+    <p class="form-error" hidden></p>
+    <button type="submit" class="btn btn--primary btn--block">Fiók létrehozása</button>
+    <p class="muted center">Van már fiókod? <a href="/login">Lépj be</a></p>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

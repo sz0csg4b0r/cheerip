@@ -1,0 +1,11 @@
+<%- include('../partials/header') %>
+
+<section class="narrow" data-require-auth>
+  <h1 class="page-title">Saját postjaim</h1>
+  <p class="muted">A postjaid és a repostjaid, időrendben.</p>
+  <%- include('../partials/composer', { mode: 'create' }) %>
+  <div id="feed" class="feed"></div>
+  <button type="button" id="load-more" class="btn btn--ghost btn--block" hidden>Továbbiak betöltése</button>
+</section>
+
+<%- include('../partials/footer') %>

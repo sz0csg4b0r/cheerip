@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> · Cheerip</title>
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  </head>
+<body data-page="<%= page %>">
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="/">
+        <img src="/img/logo.svg" alt="" width="28" height="28">
+        <span>Cheerip</span>
+      </a>
+      <nav class="nav">
+        <a href="/" class="nav__link <%= page === 'feed' ? 'is-active' : '' %>">Főoldal</a>
+        <a href="/search" class="nav__link <%= page === 'search' ? 'is-active' : '' %>" data-auth="in">Keresés</a>
+        <a href="/me" class="nav__link <%= page === 'me' ? 'is-active' : '' %>" data-auth="in">Saját postjaim</a>
+        <a href="/settings" class="nav__link <%= page === 'settings' ? 'is-active' : '' %>" data-auth="in">Profil</a>
+        <span class="nav__user" data-auth="in">
+          <a href="#" id="nav-profile" class="nav__me"></a>
+          <button type="button" id="logout-btn" class="btn btn--ghost btn--sm">Kilépés</button>
+        </span>
+        <a href="/login" class="btn btn--ghost btn--sm" data-auth="out">Belépés</a>
+        <a href="/register" class="btn btn--primary btn--sm" data-auth="out">Regisztráció</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">

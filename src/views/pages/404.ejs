@@ -1,0 +1,14 @@
+<%- include('../partials/header') %>
+
+<section class="narrow center empty-state">
+  <% if (typeof serverError !== 'undefined' && serverError) { %>
+    <h1>Hoppá, hiba történt</h1>
+    <p class="muted">Váratlan hiba lépett fel. Próbáld újra kicsit később.</p>
+  <% } else { %>
+    <h1>404 – Nincs ilyen oldal</h1>
+    <p class="muted">Lehet, hogy elírtad a címet, vagy az oldal már nem létezik.</p>
+  <% } %>
+  <a class="btn btn--primary" href="/">Vissza a főoldalra</a>
+</section>
+
+<%- include('../partials/footer') %>

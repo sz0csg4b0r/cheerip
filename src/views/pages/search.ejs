@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+
+<section class="narrow" data-require-auth>
+  <h1 class="page-title">Ismerőskeresés</h1>
+
+  <form id="search-form" class="card search-form" novalidate>
+    <label class="field field--wide">
+      <span>Név vagy felhasználónév</span>
+      <input type="search" name="q" maxlength="50" placeholder="pl. Anna">
+    </label>
+    <label class="field">
+      <span>Város</span>
+      <select name="cityId" data-dictionary="cities"><option value="">Bármelyik</option></select>
+    </label>
+    <label class="field">
+      <span>Iskola</span>
+      <select name="schoolId" data-dictionary="schools"><option value="">Bármelyik</option></select>
+    </label>
+    <label class="field">
+      <span>Munkahely</span>
+      <select name="companyId" data-dictionary="companies"><option value="">Bármelyik</option></select>
+    </label>
+    <label class="field">
+      <span>Érdeklődés</span>
+      <select name="interestId" data-dictionary="interests"><option value="">Bármelyik</option></select>
+    </label>
+    <div class="search-form__actions">
+      <button type="reset" class="btn btn--ghost">Törlés</button>
+      <button type="submit" class="btn btn--primary">Keresés</button>
+    </div>
+  </form>
+
+  <div id="results" class="results"></div>
+</section>
+
+<%- include('../partials/footer') %>
