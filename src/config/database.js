@@ -12,6 +12,7 @@ const sequelize = new Sequelize(config.db.name, config.db.user, config.db.passwo
   dialectOptions: {
     charset: 'utf8mb4',
     dateStrings: false,
+    ...(config.db.sslOptions && { ssl: config.db.sslOptions }),
   },
   define: {
     charset: 'utf8mb4',

@@ -1,6 +1,7 @@
 'use strict';
 
 const path = require('path');
+const fs = require('fs');
 require('dotenv').config({ path: path.resolve(__dirname, '../../.env') });
 
 const ROOT_DIR = path.resolve(__dirname, '../..');
@@ -21,6 +22,7 @@ const config = {
   db: {
     host: process.env.DB_HOST || '127.0.0.1',
     port: Number(process.env.DB_PORT || 3306),
+    ssl: process.env.DB_SSL === 'true',
     name: required('DB_NAME', 'cheerip'),
     user: required('DB_USER', 'root'),
     password: process.env.DB_PASSWORD || '',
@@ -52,5 +54,17 @@ const config = {
     maxLimit: 50,
   },
 };
+
+
+function buildSsl(db) {
+  if (!db.ssl) return undefined;
+  const ssl = { rejectUnauthorized: db.sslRejectUnauthorized };
+  if (db.sslCa) ssl.ca = fs.readFileSync(path.resolve(ROOT_DIR, db.sslCa), 'utf8');
+  return ssl;
+}
+
+config.db.sslOptions = buildSsl(config.db);
+
+
 
 module.exports = config;

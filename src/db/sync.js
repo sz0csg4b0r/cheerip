@@ -30,6 +30,7 @@ async function ensureDatabase() {
     port: config.db.port,
     user: config.db.user,
     password: config.db.password,
+    ...(config.db.sslOptions && { ssl: config.db.sslOptions }),
   });
   await conn.query(
     `CREATE DATABASE IF NOT EXISTS \`${config.db.name}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
